@@ -1,0 +1,4 @@
+administer versionlock reporting:
+  title: 'Administer VersionLock reporting'
+  description: 'See what this site reports to VersionLock and what VersionLock found, and send a snapshot now.'
+  restrict access: true

@@ -1,0 +1,6 @@
+name: VersionLock
+type: module
+description: 'Reports composer.lock, Drupal core, PHP, the database and the web server to VersionLock, daily and after deploys.'
+package: Security
+core_version_requirement: ^10.3 || ^11
+configure: versionlock.report

@@ -1,0 +1,11 @@
+{
+    "name": "drupal/versionlock",
+    "description": "Reports this site's dependencies to VersionLock: composer.lock, Drupal core, PHP, the database and the web server.",
+    "type": "drupal-module",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://versionlock.com",
+    "require": {
+        "php": ">=8.1",
+        "drupal/core": "^10.3 || ^11"
+    }
+}

@@ -1,0 +1,5 @@
+versionlock.report:
+  title: VersionLock
+  description: 'What this site reports to VersionLock, and the vulnerabilities VersionLock found in it.'
+  route_name: versionlock.report
+  parent: system.admin_reports

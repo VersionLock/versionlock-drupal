@@ -1,0 +1,18 @@
+services:
+  _defaults:
+    autowire: true
+
+  logger.channel.versionlock:
+    parent: logger.channel_base
+    arguments: ['versionlock']
+
+  Drupal\versionlock\Collector:
+    arguments:
+      $logger: '@logger.channel.versionlock'
+      $appRoot: '%app.root%'
+  Drupal\versionlock\Client:
+    arguments:
+      $httpClient: '@http_client'
+  Drupal\versionlock\Reporter:
+    arguments:
+      $logger: '@logger.channel.versionlock'

@@ -1,0 +1,7 @@
+versionlock.report:
+  path: '/admin/reports/versionlock'
+  defaults:
+    _form: '\Drupal\versionlock\Form\ReportForm'
+    _title: 'VersionLock'
+  requirements:
+    _permission: 'administer versionlock reporting'

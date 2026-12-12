@@ -1,0 +1,28 @@
+<?php
+
+/**
+ * @file
+ * Requirements and uninstall for VersionLock.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Hook\Attribute\LegacyRequirementsHook;
+use Drupal\versionlock\Requirements;
+
+/**
+ * Implements hook_requirements().
+ *
+ * For Drupal before 11.2; later versions use VersionlockHooks.
+ */
+#[LegacyRequirementsHook]
+function versionlock_requirements(string $phase): array {
+  return $phase === 'runtime' ? Requirements::runtime() : [];
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function versionlock_uninstall(): void {
+  \Drupal::state()->deleteMultiple(['versionlock.agent', 'versionlock.web_server']);
+}

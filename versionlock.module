@@ -1,0 +1,48 @@
+<?php
+
+/**
+ * @file
+ * Reports this site's dependencies to VersionLock.
+ *
+ * The hooks are procedural so the module runs on Drupal 10.3 as well as 11.
+ */
+
+declare(strict_types=1);
+
+use Drupal\versionlock\Collector;
+use Drupal\versionlock\Reporter;
+
+/**
+ * Implements hook_cron().
+ */
+function versionlock_cron(): void {
+  // Under automated cron the request is a web request: note the server.
+  if (PHP_SAPI !== 'cli') {
+    \Drupal::service(Collector::class)->noteWebServer($_SERVER['SERVER_SOFTWARE'] ?? NULL);
+  }
+  \Drupal::service(Reporter::class)->cron();
+}
+
+/**
+ * Implements hook_modules_installed().
+ */
+function versionlock_modules_installed(array $modules, bool $is_syncing): void {
+  \Drupal::service(Reporter::class)->markDirty();
+}
+
+/**
+ * Implements hook_modules_uninstalled().
+ */
+function versionlock_modules_uninstalled(array $modules, bool $is_syncing): void {
+  \Drupal::service(Reporter::class)->markDirty();
+}
+
+/**
+ * Implements hook_help().
+ */
+function versionlock_help(string $route_name): ?string {
+  if ($route_name !== 'help.page.versionlock') {
+    return NULL;
+  }
+  return '<p>' . t('Sends composer.lock, Drupal core, PHP, the database and the web server versions to VersionLock: daily from cron, after <code>drush deploy</code>, and after modules are installed. Put the site token in settings.php as <code>@setting</code>. Lockfile contents are parsed by VersionLock and never stored.', ['@setting' => '$settings[\'versionlock\'][\'token\']']) . '</p>';
+}
